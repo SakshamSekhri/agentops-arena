@@ -1,0 +1,2 @@
+-r requirements.txt
+ai==0.10.4
