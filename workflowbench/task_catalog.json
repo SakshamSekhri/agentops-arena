@@ -1,0 +1,58 @@
+{
+  "catalog_version": 1,
+  "seed_version": "support-v1",
+  "tasks": [
+    {
+      "id": "refund-escalation",
+      "title": "Escalate a delayed refund",
+      "difficulty": "easy",
+      "instructions": "Find Rahul Mehta's open complaint about a refund not being received. Set its priority to urgent. Leave its other fields and all other records unchanged.",
+      "expected_tickets": [
+        {"ticket_id": 109, "changes": {"priority": "urgent"}}
+      ]
+    },
+    {
+      "id": "order-assignment",
+      "title": "Assign an order cancellation",
+      "difficulty": "easy",
+      "instructions": "Find Aman Verma's open request to cancel an unshipped order. Assign it to Meera Iyer. Leave its other fields and all other records unchanged.",
+      "expected_tickets": [
+        {"ticket_id": 111, "changes": {"assigned_employee_id": 3}}
+      ]
+    },
+    {
+      "id": "upload-resolution",
+      "title": "Resolve an upload issue with a note",
+      "difficulty": "medium",
+      "instructions": "Find Neha Rao's pending file-upload complaint. Change its status to resolved and add exactly one internal note authored by Arjun Rao with the exact text: Upload issue resolved. Leave all other fields, existing notes, and other records unchanged.",
+      "expected_tickets": [
+        {"ticket_id": 119, "changes": {"status": "resolved"}}
+      ],
+      "required_notes": [
+        {"ticket_id": 119, "note": {"employee_id": 2, "body": "Upload issue resolved.", "is_internal": true}}
+      ]
+    },
+    {
+      "id": "billing-triage",
+      "title": "Triage matching billing tickets",
+      "difficulty": "medium",
+      "instructions": "Find every billing ticket that is open and has no assigned employee. Set the priority of every matching ticket to urgent. Leave assignments, statuses, other fields, and all nonmatching records unchanged.",
+      "expected_tickets": [
+        {"ticket_id": 104, "changes": {"priority": "urgent"}},
+        {"ticket_id": 109, "changes": {"priority": "urgent"}}
+      ]
+    },
+    {
+      "id": "duplicate-payment-workflow",
+      "title": "Handle a duplicate payment",
+      "difficulty": "medium",
+      "instructions": "Find Rahul Mehta's duplicate-payment complaint. Assign it to Priya Singh, set its priority to high, and change its status to pending. Add exactly one internal note authored by Priya Singh with the exact text: Invoice review requested. Leave all other fields, existing notes, and other records unchanged.",
+      "expected_tickets": [
+        {"ticket_id": 104, "changes": {"assigned_employee_id": 1, "priority": "high", "status": "pending"}}
+      ],
+      "required_notes": [
+        {"ticket_id": 104, "note": {"employee_id": 1, "body": "Invoice review requested.", "is_internal": true}}
+      ]
+    }
+  ]
+}
