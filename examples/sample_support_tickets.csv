@@ -1,0 +1,7 @@
+id,customer_name,customer_email,customer_company,assigned_employee_name,assigned_employee_team,subject,description,category,status,priority
+301,Ananya Verma,ananya.verma@example.com,Skyline Mart,,Billing,Double charge on renewal,Customer was charged twice for the March annual renewal and wants an urgent refund.,billing,open,medium
+302,Vikram Joshi,vikram.joshi@example.com,BluePeak Tech,Riya Sen,Technical Support,API webhook timeout,Webhook deliveries fail after 5 seconds when payload exceeds 1 MB.,technical,open,high
+303,Meera Kapoor,meera.kapoor@example.com,FreshCart,Kabir Mehta,Orders,Missing parcel tracking,Order #8821 shows shipped two days ago but tracking link returns 404.,orders,pending,medium
+304,Arjun Nair,arjun.nair@example.com,Cedar Systems,Sonia Ali,Accounts,Locked out after 2FA reset,User reset their phone and cannot generate MFA codes.,account,open,high
+305,Ananya Verma,ananya.verma@example.com,Skyline Mart,Sonia Ali,Accounts,Update billing contact email,Replace old finance@skyline.example address with ap@skyline.example.,billing,resolved,low
+306,Devika Rao,devika.rao@example.com,Pulse Health,,Technical Support,CSV export freezes at 90 percent,Exporting monthly audit logs hangs when more than 10000 rows are selected.,technical,pending,low

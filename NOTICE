@@ -1,0 +1,14 @@
+AgentOps Arena extends WorkflowBench.
+
+Original project: WorkflowBench
+Author: Saksham Sekhri (https://github.com/SakshamSekhri)
+
+The original source package, CLI, fixtures, tests, task catalog, validated ticket
+operations and deterministic evaluator remain part of this derivative project.
+AgentOps Arena adds hosted provider adapters, a shared cloud execution engine,
+experimental reliability metrics, an authenticated MVP API, persistence adapters,
+a React dashboard, integration tests, and deployment configuration.
+
+No LICENSE file was present in the inspected base repository. This notice does
+not grant rights or invent a license. Preserve upstream attribution and obtain
+the applicable license/permission from the repository owner before redistribution.
