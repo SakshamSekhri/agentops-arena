@@ -243,17 +243,53 @@ Open `http://localhost:5173` and connect in **Settings**.
 
 ## 💻 CLI & API Reference
 
-### Cloud CLI
+Both CLIs work directly from **VS Code's integrated terminal**, **PowerShell**, **Windows Terminal**, or any macOS/Linux shell (use `.venv/bin/python` instead of `.\.venv\Scripts\python.exe` on macOS/Linux).
+
+### Option 1: Arena Cloud CLI (`backend.app.cli`) — Groq & Gemini
+
+Use this to benchmark Groq or Gemini directly from your terminal or against the live Vercel backend:
+
 ```powershell
-# Against deployed Vercel API
+# 1. List available tool-capable models
+.\.venv\Scripts\python.exe -m backend.app.cli --provider groq --list-models
+.\.venv\Scripts\python.exe -m backend.app.cli --provider gemini --list-models
+
+# 2. Run a benchmark locally (reads GROQ_API_KEY / GEMINI_API_KEY from .env)
+.\.venv\Scripts\python.exe -m backend.app.cli --provider groq --model openai/gpt-oss-20b --task refund-escalation
+.\.venv\Scripts\python.exe -m backend.app.cli --provider gemini --model gemini-3.5-flash-lite --task duplicate-payment-workflow --timeout 90
+
+# 3. Run against your live Vercel deployment (only ARENA_ACCESS_TOKEN needed locally)
 .\.venv\Scripts\python.exe -m backend.app.cli --api-url https://agentops-arena.vercel.app --provider groq --list-models
 .\.venv\Scripts\python.exe -m backend.app.cli --api-url https://agentops-arena.vercel.app --provider gemini --model gemini-3.5-flash-lite --task refund-escalation
-
-# Direct local execution (cloud inference, local history)
-.\.venv\Scripts\python.exe -m backend.app.cli --provider groq --model openai/gpt-oss-20b --task refund-escalation
 ```
 
-Original local CLI (manual practice, `--agent demo`, `--agent ollama`): `.\.venv\Scripts\python.exe -m workflowbench --help` ([docs](docs/WORKFLOWBENCH_ORIGINAL.md)).
+### Option 2: Local WorkflowBench CLI (`workflowbench`) — No Cloud Keys Required
+
+Run scripted baseline recipes, local **Ollama** models, or practice support-ticket operations manually in your terminal:
+
+```powershell
+# Explore all subcommands & list tasks
+.\.venv\Scripts\python.exe -m workflowbench --help
+.\.venv\Scripts\python.exe -m workflowbench tasks
+
+# Run the built-in scripted demo agent (no API key or LLM needed)
+.\.venv\Scripts\python.exe -m workflowbench run refund-escalation --agent demo
+
+# Inspect step-by-step trace and evaluation report
+.\.venv\Scripts\python.exe -m workflowbench trace
+.\.venv\Scripts\python.exe -m workflowbench report
+
+# Run a local Ollama model (requires Ollama running locally)
+.\.venv\Scripts\python.exe -m workflowbench run refund-escalation --agent ollama --model qwen2.5:3b
+
+# Practice manually against a local SQLite database
+.\.venv\Scripts\python.exe -m workflowbench seed
+.\.venv\Scripts\python.exe -m workflowbench tickets --query Rahul
+.\.venv\Scripts\python.exe -m workflowbench update 109 --priority urgent
+.\.venv\Scripts\python.exe -m workflowbench evaluate refund-escalation
+```
+
+See [docs/WORKFLOWBENCH_ORIGINAL.md](docs/WORKFLOWBENCH_ORIGINAL.md) for the complete local CLI flag reference.
 
 ### REST Endpoints (`Authorization: Bearer ARENA_ACCESS_TOKEN` required except `/health`)
 
