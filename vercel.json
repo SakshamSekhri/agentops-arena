@@ -1,0 +1,32 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "web": {
+      "root": "frontend",
+      "framework": "vite",
+      "installCommand": "npm ci",
+      "buildCommand": "npm run build",
+      "outputDirectory": "dist",
+      "rewrites": [{"source": "/((?!assets/|favicon.svg).*)", "destination": "/index.html"}]
+    },
+    "api": {
+      "root": ".",
+      "framework": "fastapi",
+      "entrypoint": "backend.app.main:app",
+      "functions": {"backend/app/main.py": {"maxDuration": 180, "includeFiles": "workflowbench/**", "excludeFiles": "{frontend/**,tests/**,backend/tests/**,data/**,.venv/**}"}}
+    }
+  },
+  "rewrites": [
+    {"source": "/api/:path*", "destination": {"service": "api"}},
+    {"source": "/health", "destination": {"service": "api"}},
+    {"source": "/docs", "destination": {"service": "api"}},
+    {"source": "/openapi.json", "destination": {"service": "api"}},
+    {"source": "/", "destination": {"service": "web", "path": "/index.html"}},
+    {"source": "/:path*", "destination": {"service": "web"}}
+  ],
+  "headers": [{"source": "/(.*)", "headers": [
+    {"key": "X-Content-Type-Options", "value": "nosniff"},
+    {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
+    {"key": "X-Frame-Options", "value": "DENY"}
+  ]}]
+}
