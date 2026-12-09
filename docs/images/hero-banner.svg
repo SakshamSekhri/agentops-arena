@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="AgentOps Arena Hero Banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c0e13"/>
+      <stop offset="60%" stop-color="#11161d"/>
+      <stop offset="100%" stop-color="#141e18"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#bce98b" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#bce98b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1e242e" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="320" rx="16" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#grid)" opacity="0.55"/>
+  <rect width="1200" height="320" rx="16" fill="url(#glow)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="15" fill="none" stroke="#28303b" stroke-width="1.5"/>
+
+  <!-- Brand Mark -->
+  <rect x="64" y="54" width="58" height="58" rx="13" fill="#bce98b"/>
+  <text x="93" y="96" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="38" font-weight="900" fill="#172114">A</text>
+  <rect x="106" y="96" width="8" height="8" rx="2" fill="#172114"/>
+
+  <!-- Live Pill -->
+  <rect x="144" y="58" width="230" height="26" rx="13" fill="#162219" stroke="#3c5434"/>
+  <circle cx="162" cy="71" r="4.5" fill="#bce98b"/>
+  <text x="176" y="75" font-family="Consolas,monospace" font-size="11" font-weight="600" letter-spacing="1.2" fill="#bce98b">AGENT RELIABILITY, MEASURED</text>
+
+  <!-- Title -->
+  <text x="144" y="114" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="44" font-weight="800" letter-spacing="-1.2" fill="#eef1f6">AgentOps <tspan fill="#bce98b">Arena</tspan></text>
+
+  <!-- Subtitle -->
+  <text x="64" y="160" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" fill="#a8b2c1">Don't trust what an AI model claims. Put it in an isolated SQLite environment,</text>
+  <text x="64" y="186" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" fill="#a8b2c1">watch every tool call, and grade the <tspan fill="#eef1f6" font-weight="600">saved database state</tspan> deterministically.</text>
+
+  <!-- Feature Pills -->
+  <g font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="600">
+    <rect x="64" y="224" width="178" height="36" rx="8" fill="#141922" stroke="#2d3543"/>
+    <circle cx="84" cy="242" r="4" fill="#bce98b"/>
+    <text x="97" y="246" fill="#d9e0ea">Groq + Google Gemini</text>
+
+    <rect x="256" y="224" width="186" height="36" rx="8" fill="#141922" stroke="#2d3543"/>
+    <circle cx="276" cy="242" r="4" fill="#7dd3fc"/>
+    <text x="289" y="246" fill="#d9e0ea">JSON &amp; CSV Upload</text>
+
+    <rect x="456" y="224" width="194" height="36" rx="8" fill="#141922" stroke="#2d3543"/>
+    <circle cx="476" cy="242" r="4" fill="#f3c978"/>
+    <text x="489" y="246" fill="#d9e0ea">Deterministic Grader</text>
+
+    <rect x="664" y="224" width="174" height="36" rx="8" fill="#141922" stroke="#2d3543"/>
+    <circle cx="684" cy="242" r="4" fill="#c4b5fd"/>
+    <text x="697" y="246" fill="#d9e0ea">React UI + Python CLI</text>
+  </g>
+
+  <!-- Right-side mini scorecard visual -->
+  <g transform="translate(888, 46)">
+    <rect width="250" height="228" rx="12" fill="#12171e" stroke="#2d3935" stroke-width="1.2"/>
+    <text x="20" y="30" font-family="Consolas,monospace" font-size="10" letter-spacing="1.4" fill="#7b8794">SAVED STATE EVIDENCE</text>
+    <rect x="20" y="46" width="210" height="44" rx="7" fill="#172219" stroke="#3e5735"/>
+    <text x="34" y="65" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" fill="#9fb299">GOAL COMPLETION</text>
+    <text x="196" y="75" text-anchor="end" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#bce98b">100%</text>
+
+    <rect x="20" y="102" width="210" height="44" rx="7" fill="#151b23" stroke="#27303d"/>
+    <text x="34" y="121" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" fill="#8994a4">RELIABILITY (ARENA-1.0)</text>
+    <text x="196" y="131" text-anchor="end" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#e8edf5">97.5</text>
+
+    <rect x="20" y="158" width="210" height="48" rx="7" fill="#151b23" stroke="#27303d"/>
+    <text x="34" y="177" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" fill="#8994a4">INTEGRITY GUARDS</text>
+    <text x="34" y="195" font-family="Consolas,monospace" font-size="11" fill="#bce98b">6 / 6 PASSED · ISOLATED DB</text>
+  </g>
+</svg>

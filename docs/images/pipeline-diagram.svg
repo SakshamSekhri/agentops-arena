@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" aria-label="AgentOps Arena Execution and Grading Pipeline">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#bce98b"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7dd3fc"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f68d95"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="470" rx="14" fill="#0c0e13" stroke="#252933" stroke-width="1.5"/>
+  <text x="36" y="42" font-family="Consolas,monospace" font-size="12" font-weight="700" letter-spacing="1.6" fill="#bce98b">END-TO-END BENCHMARK EXECUTION &amp; GRADING PIPELINE</text>
+  <text x="1164" y="42" text-anchor="end" font-family="Consolas,monospace" font-size="11" fill="#6f7887">support-v1 / custom-v1 · arena-1.0</text>
+
+  <!-- Row 1: Input -> Seed -> Preflight -->
+  <g font-family="Inter,Segoe UI,Arial,sans-serif">
+    <!-- Step 1 -->
+    <rect x="36" y="72" width="240" height="106" rx="10" fill="#12161f" stroke="#303846"/>
+    <text x="54" y="96" font-family="Consolas,monospace" font-size="10" fill="#7dd3fc">01 · TASK &amp; DATA INPUT</text>
+    <text x="54" y="120" font-size="15" font-weight="700" fill="#eef1f6">Built-in or JSON / CSV</text>
+    <text x="54" y="142" font-size="12" fill="#8b95a5">5 support-v1 tasks OR custom</text>
+    <text x="54" y="160" font-size="12" fill="#8b95a5">upload via /api/datasets/parse</text>
+
+    <line x1="276" y1="125" x2="322" y2="125" stroke="#bce98b" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Step 2 -->
+    <rect x="328" y="72" width="246" height="106" rx="10" fill="#12161f" stroke="#303846"/>
+    <text x="346" y="96" font-family="Consolas,monospace" font-size="10" fill="#7dd3fc">02 · ISOLATED SNAPSHOT</text>
+    <text x="346" y="120" font-size="15" font-weight="700" fill="#eef1f6">Fresh SQLite Database</text>
+    <text x="346" y="142" font-size="12" fill="#8b95a5">Per-attempt environment.db</text>
+    <text x="346" y="160" font-size="12" fill="#8b95a5">Zero cross-model interference</text>
+
+    <line x1="574" y1="125" x2="620" y2="125" stroke="#bce98b" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Step 3 -->
+    <rect x="626" y="72" width="268" height="106" rx="10" fill="#12161f" stroke="#303846"/>
+    <text x="644" y="96" font-family="Consolas,monospace" font-size="10" fill="#f3c978">03 · CAPABILITY PREFLIGHT</text>
+    <text x="644" y="120" font-size="15" font-weight="700" fill="#eef1f6">verify_model() Probe</text>
+    <text x="644" y="142" font-size="12" fill="#8b95a5">Filtered Groq / Gemini catalog</text>
+    <text x="644" y="160" font-size="12" fill="#8b95a5">Forced probe + AUTO fallback</text>
+
+    <line x1="894" y1="125" x2="940" y2="125" stroke="#f68d95" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+    <!-- Failure box -->
+    <rect x="946" y="72" width="218" height="106" rx="10" fill="#1c1317" stroke="#6a3840"/>
+    <text x="964" y="96" font-family="Consolas,monospace" font-size="10" fill="#f68d95">IF PROBE REJECTS</text>
+    <text x="964" y="120" font-size="15" font-weight="700" fill="#f8d2d6">Sanitized Error</text>
+    <text x="964" y="142" font-size="12" fill="#cfa0a6">Clear 400/404/429/503/504</text>
+    <text x="964" y="160" font-size="12" fill="#cfa0a6">No secret leakage; saved trace</text>
+  </g>
+
+  <!-- Connector down from Step 3 to Agent Loop -->
+  <path d="M 760 178 L 760 220" stroke="#bce98b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Row 2: Bounded Agent Loop -->
+  <rect x="36" y="226" width="1128" height="98" rx="12" fill="#111815" stroke="#3c5236" stroke-width="1.5"/>
+  <text x="56" y="250" font-family="Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="#bce98b">04 · BOUNDED AGENT EXECUTION LOOP (MAX 20 TOOL CALLS · 90S TIMEOUT · NO PRIVATE GRADING ANSWERS)</text>
+
+  <g font-family="Inter,Segoe UI,Arial,sans-serif">
+    <rect x="56" y="264" width="220" height="44" rx="7" fill="#161f1a" stroke="#2f4232"/>
+    <text x="166" y="291" text-anchor="middle" font-size="13" font-weight="600" fill="#e7efe4">Hosted LLM (Groq / Gemini)</text>
+
+    <line x1="276" y1="286" x2="322" y2="286" stroke="#bce98b" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="328" y="264" width="248" height="44" rx="7" fill="#161f1a" stroke="#2f4232"/>
+    <text x="452" y="291" text-anchor="middle" font-size="13" font-weight="600" fill="#e7efe4">8 Allowlisted Tools + Pydantic</text>
+
+    <line x1="576" y1="286" x2="622" y2="286" stroke="#bce98b" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="628" y="264" width="234" height="44" rx="7" fill="#161f1a" stroke="#2f4232"/>
+    <text x="745" y="291" text-anchor="middle" font-size="13" font-weight="600" fill="#e7efe4">TicketService → SQLite DB</text>
+
+    <line x1="862" y1="286" x2="908" y2="286" stroke="#7dd3fc" stroke-width="2" marker-end="url(#arrow-muted)"/>
+
+    <rect x="914" y="264" width="230" height="44" rx="7" fill="#141a24" stroke="#2b3a4f"/>
+    <text x="1029" y="291" text-anchor="middle" font-size="13" font-weight="600" fill="#d7ecfb">Log Action → trace.jsonl</text>
+  </g>
+
+  <!-- Connector down from Loop to Row 3 -->
+  <path d="M 600 324 L 600 356" stroke="#bce98b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Row 3: Deterministic Grader -> Reliability -> Storage & UI -->
+  <g font-family="Inter,Segoe UI,Arial,sans-serif">
+    <rect x="36" y="362" width="352" height="84" rx="10" fill="#12161f" stroke="#303846"/>
+    <text x="54" y="386" font-family="Consolas,monospace" font-size="10" fill="#bce98b">05 · DETERMINISTIC EVALUATOR</text>
+    <text x="54" y="409" font-size="15" font-weight="700" fill="#eef1f6">Final-State Checks &amp; Guards</text>
+    <text x="54" y="430" font-size="12" fill="#8b95a5">Verifies target fields, notes, preservation &amp; FK integrity</text>
+
+    <line x1="388" y1="404" x2="430" y2="404" stroke="#bce98b" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="436" y="362" width="346" height="84" rx="10" fill="#12161f" stroke="#303846"/>
+    <text x="454" y="386" font-family="Consolas,monospace" font-size="10" fill="#f3c978">06 · RELIABILITY SCORING (ARENA-1.0)</text>
+    <text x="454" y="409" font-size="15" font-weight="700" fill="#eef1f6">Weighted 0–100 Score</text>
+    <text x="454" y="430" font-size="12" fill="#8b95a5">40% Goal · 20% Tool · 20% Integrity · 10% Eff · 10% Recovery</text>
+
+    <line x1="782" y1="404" x2="824" y2="404" stroke="#bce98b" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="830" y="362" width="334" height="84" rx="10" fill="#12161f" stroke="#303846"/>
+    <text x="848" y="386" font-family="Consolas,monospace" font-size="10" fill="#c4b5fd">07 · PERSISTENCE &amp; UI</text>
+    <text x="848" y="409" font-size="15" font-weight="700" fill="#eef1f6">Trace Explorer &amp; Reports</text>
+    <text x="848" y="430" font-size="12" fill="#8b95a5">Postgres / Supabase / Temp JSON · CSV &amp; JSON export</text>
+  </g>
+</svg>
